@@ -4,7 +4,7 @@
 
 ## En curso
 
-- GitHub Support: ticket enviado el 2026-10-17 (cuenta testacode, respuesta al mail de la cuenta) pidiendo GC de `resume` para purgar los commits pre-reescritura colgados de `refs/pull/1..5`. Falta la respuesta.
+- GitHub Support: ticket enviado el 2026-10-17 (cuenta testacode, respuesta al mail de la cuenta) pidiendo GC de `resume` para purgar los commits pre-reescritura colgados de `refs/pull/1..5`. Respuesta 2026-11-05: solo la PR #5 referencia los SHAs viejos; hay que borrarla entera. Respondimos que sí (y que confirmen #1–#4). Falta que GitHub la borre y limpie el caché.
 
 ## Backlog
 
