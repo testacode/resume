@@ -4,8 +4,6 @@
 
 ## En curso
 
-- GitHub Support: ticket enviado el 2026-10-17 (cuenta testacode, respuesta al mail de la cuenta) pidiendo GC de `resume` para purgar los commits pre-reescritura colgados de `refs/pull/1..5`. Respuesta 2026-11-05: solo la PR #5 referencia los SHAs viejos; hay que borrarla entera. Respondimos que sí (y que confirmen #1–#4). Falta que GitHub la borre y limpie el caché.
-
 ## Backlog
 
 - Hero: el botón de copiar `npx xmontc` tiene nombre accesible distinto del texto visible (aviso `label-content-name-mismatch` de Lighthouse; A11y sigue en 100)
@@ -14,6 +12,7 @@
 
 ## Hecho reciente
 
+- 2026-11-09 — GitHub Support (ticket 4871635): PR #5 borrada y GC hecho; los commits pre-reescritura (`b768bf60`, `01e80db`, `19c84bc`, `7c88326`) dan 404. Las PRs #1–#4 quedan.
 - 2026-10-17 — Hero scenes en producción: Horizonte + Playa al azar, panel `π`, sonido de mar CC0 con fade por scroll (`docs/hero-audio.md`). Tagline sin empleador; email fuera de `llms.txt`; GitLab oculto.
 - 2026-10-17 — Incidente: borré el proyecto Vercel `xmontc/resume` creyendo que era un resto; carlosmonti.com **se sirve desde Vercel** y cayó ~15 min. Recreado (proyecto nuevo, dominio + www, git connect, deploy prod); `vercel.json` de vuelta. Docs corregidas (CLAUDE.md/README decían Cloudflare). El widget de deploy de la status line ahora también lee GitHub Actions.
 - 2026-10-17 — Hero: rótulo "♪ click / to listen" que sigue al puntero mientras el sonido espera el primer gesto.
