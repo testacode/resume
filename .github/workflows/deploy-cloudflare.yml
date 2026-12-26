@@ -25,3 +25,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Public client-side values, inlined at build time (not secrets).
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: phc_iYfBlgEMYTi4ytOSWKz5he0PxrS20tIbM8V0ilvAiS0
+          NEXT_PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
