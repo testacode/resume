@@ -39,3 +39,10 @@ Bugs difíciles, configs no documentadas y workarounds. Formato libre, por fecha
 ## `ReferenceError: __name is not defined` en el worker de Cloudflare (2026-12-26)
 
 wrangler empaqueta con esbuild `keepNames`, que envuelve funciones en `__name(fn, "fn")`. next-themes serializa su función de init a un `<script>` inline, y en el navegador `__name` no existe → error en consola en www.xmontc.xyz (Vercel no lo tenía). Fix: `keep_names = false` en `wrangler.toml`. Chequeo rápido: `curl -s https://www.xmontc.xyz/ | grep -c '__name('` tiene que dar 0.
+
+## Upgrade de dependencias de 2026-12 (Next 16.5, ESLint 10, Vitest 5)
+
+- **npm 10 revienta con `Cannot read properties of null (reading 'edgesOut')`** al regenerar el lockfile con muchos bumps juntos. Workaround: generar ese lockfile con `npx npm@11 install`; después `npm ci` con npm 10 anda.
+- **jsdom 31 exige Node `^22.22.2`** y wrangler 4.177 pide `>=22.19`: con un Node 22 más viejo fallan tests o deploy.
+- **ESLint 10 está fuera del rango declarado** por `eslint-plugin-react`, `-import` y `-jsx-a11y` (llegan por `eslint-config-next`): `npm install` avisa `ERESOLVE overriding peer dependency` pero instala, y las reglas siguen disparando (verificado). Si molesta, volver a ESLint 9.
+- **Next 16.5 escribe un `AGENTS.md`** en la raíz con `next dev`. Apagado con `agentRules: false` + `experimental.agentUpgrade: false` en `next.config.ts` (solo afecta a dev, no al build ni al deploy).

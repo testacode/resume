@@ -38,6 +38,7 @@ tied to either domain and stay as-is.
 - Resume/apex on `carlosmonti.com`: live (200).
 - Project subdomains on `xmontc.xyz`: live (200) — `blockout`, `sound-buttons`,
   `favicon`, `meli-trends`, `gastos` all resolve and serve.
+  (2026-12-26: MeLi Trends was retired — MercadoLibre's trends API returns 404 — and removed from the resume; its repo is archived.)
 
 > Note: `llm-toolkit` and `cocos-capital-client` were GitHub Pages projects on
 > private repos (no live web anywhere). They are listed as `coming-soon` with no
