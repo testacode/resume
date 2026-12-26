@@ -2,6 +2,9 @@ name = "resume"
 main = ".open-next/worker.js"
 compatibility_date = "2025-05-05"
 compatibility_flags = ["nodejs_compat"]
+# esbuild keepNames wraps functions in __name(); next-themes serializes its
+# init function into an inline <script>, where __name doesn't exist in the browser.
+keep_names = false
 
 # Custom domains - only www, apex redirects via Cloudflare Redirect Rules
 routes = [
