@@ -189,15 +189,6 @@ export const resumeData: ResumeData = {
       status: 'live',
     },
     {
-      id: 'meli-trends',
-      name: 'MeLi Trends',
-      description:
-        'Real-time dashboard showing top 50 trending products on MercadoLibre across 7 LATAM countries.',
-      url: `https://meli-trends.${PROJECTS_DOMAIN}`,
-      technologies: ['Next.js', 'Mantine', 'TypeScript'],
-      status: 'live',
-    },
-    {
       id: 'eyesaver',
       name: 'EyeSaver',
       description:
