@@ -82,3 +82,7 @@ Evoke **confidence and competence**: "This candidate knows what they're doing, i
 4. **Consistent tokens** — All values from CSS custom properties, no magic numbers
 5. **Accent rationing** — Teal appears only where listed in Aesthetic Direction; adding it elsewhere breaks the restraint
 6. **Accessible by default** — WCAG AA, focus-visible, skip-to-content, reduced motion
+
+## Analytics
+
+PostHog counts visits anonymously: cookieless, no person profiles, click text masked. It starts in `src/instrumentation-client.ts` and tags every event with `app: 'resume'`; all personal apps share one PostHog project. It needs `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` and `NEXT_PUBLIC_POSTHOG_HOST` (in `.env.local` and in the host's production env); without them production does nothing and dev logs an error. Do not add `identify()`, cookies or another analytics tool without asking. Setup steps, event naming and usage queries: skill `analytics`.
