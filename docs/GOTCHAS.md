@@ -35,3 +35,7 @@ Bugs difíciles, configs no documentadas y workarounds. Formato libre, por fecha
 - CLAUDE.md/README decían "deployed to Cloudflare Workers" y el widget de la status line mostraba un status de Vercel que tomé por resto viejo. **El host real es Vercel**: el dominio está registrado ahí, los NS son `ns1/ns2.vercel-dns.com`, y el worker de Cloudflare solo sirve `www.xmontc.xyz`. `vercel project rm resume` → `404 DEPLOYMENT_NOT_FOUND` en carlosmonti.com durante ~15 min.
 - Restauración: `vercel link --yes --project resume` (proyecto nuevo), `vercel domains add carlosmonti.com resume` (+ `www`), `vercel git connect --yes`, `vercel deploy --prod --yes`. Los NS no cambian, así que vuelve al instante.
 - Regla: antes de borrar/mover cualquier cosa de hosting, `dig NS` + `curl -I` al dominio público; después, curlear **el dominio**, no la URL interna del proveedor. Lo que verifiqué fue `resume-xmontc.vercel.app` → 404 y lo leí como éxito.
+
+## `ReferenceError: __name is not defined` en el worker de Cloudflare (2026-12-26)
+
+wrangler empaqueta con esbuild `keepNames`, que envuelve funciones en `__name(fn, "fn")`. next-themes serializa su función de init a un `<script>` inline, y en el navegador `__name` no existe → error en consola en www.xmontc.xyz (Vercel no lo tenía). Fix: `keep_names = false` en `wrangler.toml`. Chequeo rápido: `curl -s https://www.xmontc.xyz/ | grep -c '__name('` tiene que dar 0.
